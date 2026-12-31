@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Madam Jiii ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#100b19;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+:root{
+ --pink:#ff9ecb;
+ --soft:#fbd9e8;
+ --gold:#f4d7aa;
+ --glass:rgba(255,255,255,.065);
+}
+
+.background{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 20% 20%,#572747 0%,transparent 45%),
+ radial-gradient(ellipse at 80% 75%,#29204f 0%,transparent 45%),
+ linear-gradient(145deg,#100b19,#201025,#0b1024);
+}
+
+.background::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:
+ radial-gradient(1px 1px at 10% 20%,white,transparent),
+ radial-gradient(2px 2px at 70% 30%,#ffd9eb,transparent),
+ radial-gradient(1px 1px at 40% 80%,white,transparent),
+ radial-gradient(2px 2px at 90% 60%,#ffbad9,transparent);
+ background-size:180px 180px;
+ animation:stars 15s linear infinite;
+}
+
+@keyframes stars{
+ to{transform:translateY(-100px)}
+}
+
+#petals{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:10;
+}
+
+.petal{
+ position:absolute;
+ top:-30px;
+ color:#ffb8d5;
+ font-size:18px;
+ opacity:.8;
+ animation:fall linear infinite;
+ filter:drop-shadow(0 0 7px #ff8fbd);
+ will-change:transform,opacity;
+}
+
+@keyframes fall{
+ 0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+ 10%{opacity:.9}
+ 50%{transform:translate3d(65px,55vh,0) rotate(180deg)}
+ 100%{transform:translate3d(-45px,110vh,0) rotate(360deg);opacity:0}
+}
+
+.screen{
+ min-height:100vh;
+ width:100%;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ padding:30px 18px;
+ text-align:center;
+ position:relative;
+}
+
+.screen.active{
+ display:flex;
+ animation:appear 1s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+ font-size:75px;
+ color:#ff91c2;
+ text-shadow:0 0 15px #ff70ac,0 0 40px #ff6eaa;
+ animation:heartbeat 1.5s infinite;
+ cursor:pointer;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.18)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.13)}
+}
+
+.open-text{
+ font-family:'Cormorant Garamond',serif;
+ font-size:32px;
+ letter-spacing:3px;
+ margin-top:30px;
+ color:#ffe4ef;
+}
+
+.small-text{
+ color:#d6b9ca;
+ font-size:11px;
+ letter-spacing:4px;
+ margin-top:14px;
+}
+
+.btn{
+ border:1px solid rgba(255,183,215,.55);
+ background:linear-gradient(135deg,rgba(255,150,195,.25),rgba(255,255,255,.05));
+ color:#ffe4f0;
+ padding:15px 35px;
+ border-radius:40px;
+ margin-top:35px;
+ font-family:'Poppins',sans-serif;
+ letter-spacing:3px;
+ font-size:12px;
+ cursor:pointer;
+ box-shadow:0 0 25px rgba(255,130,190,.12);
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:scale(1.06);
+ background:rgba(255,150,195,.3);
+ box-shadow:0 0 30px #f78cba55;
+}
+
+.year{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(38px,9vw,75px);
+ color:#ffcee2;
+ text-shadow:0 0 25px #ff85b8;
+ margin-bottom:10px;
+}
+
+.subtitle{
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ color:#f7c9db;
+ margin-bottom:25px;
+}
+
+.letter{
+ width:100%;
+ max-width:700px;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+ border:1px solid rgba(255,200,220,.2);
+ border-radius:22px;
+ padding:30px 23px;
+ box-shadow:0 15px 70px #0006, inset 0 0 30px #ffb5d10a;
+ text-align:left;
+ backdrop-filter:blur(15px);
+}
+
+.letter h2{
+ text-align:center;
+ font-family:'Playfair Display',serif;
+ color:#ffd1e3;
+ font-size:25px;
+ margin:12px 0;
+}
+
+.letter h3{
+ font-family:'Cormorant Garamond',serif;
+ text-align:center;
+ color:#ffc2dc;
+ font-size:23px;
+ margin:30px 0 18px;
+}
+
+.letter p{
+ font-size:13px;
+ color:#f1dce7;
+ line-height:2;
+ margin:13px 0;
+}
+
+.letter .center{
+ text-align:center;
+}
+
+.letter .highlight{
+ color:#ffb6d5;
+ font-weight:600;
+ text-align:center;
+ font-size:15px;
+}
+
+.line{
+ width:100%;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ed9dbc,transparent);
+ margin:28px 0;
+}
+
+.question{
+ padding:17px;
+ border-radius:14px;
+ background:rgba(255,180,210,.055);
+ margin:15px 0;
+ border:1px solid #ffffff12;
+}
+
+.question p{
+ color:#ffd1e2;
+ font-weight:500;
+}
+
+.question span{
+ color:#d9c1cf;
+ font-size:12px;
+ line-height:2;
+}
+
+.footer{
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ color:#ffc2da;
+ text-align:center;
+ margin:25px 0;
+}
+
+#countNumber{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(120px,35vw,220px);
+ font-weight:700;
+ color:#ffd1e5;
+ text-shadow:0 0 25px #ff73ae,0 0 80px #ff8fbc;
+ animation:zoom .9s ease;
+}
+
+@keyframes zoom{
+ from{transform:scale(2);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+.count-label{
+ letter-spacing:7px;
+ color:#f5c4d8;
+ font-size:12px;
+}
+
+.final-title{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(43px,12vw,85px);
+ color:#ffcee4;
+ text-shadow:0 0 15px #ff75b4,0 0 45px #f75a9e;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ to{text-shadow:0 0 25px #ff8fbd,0 0 80px #ff4c9a}
+}
+
+.final-sub{
+ font-family:'Playfair Display',serif;
+ color:#ffe6ef;
+ font-size:15px;
+ margin-top:25px;
+ line-height:2;
+ max-width:480px;
+}
+
+.final-sign{
+ font-family:'Great Vibes',cursive;
+ color:#ffb9d4;
+ font-size:35px;
+ margin-top:35px;
+}
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+}
+
+@media(max-width:480px){
+ .letter{padding:24px 17px}
+ .letter p{font-size:12px}
+ .open-text{font-size:27px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .background::after,
+ .heart,
+ .final-title,
+ .screen.active{
+  animation:none;
+ }
+ .petal{
+  animation:none;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- OPENING -->
+
+<section class="screen active" id="opening">
+
+ <div class="heart" onclick="openLetter()">♡</div>
+
+ <div class="open-text">A Little Surprise</div>
+
+ <div class="small-text">
+   MADE WITH LOVE FOR YOU
+ </div>
+
+ <button class="btn" onclick="openLetter()">
+   TAP TO OPEN ♡
+ </button>
+
+ <p style="margin-top:50px;color:#c5a6b8;font-size:11px;letter-spacing:2px">
+   ✧ SOMETHING SPECIAL IS WAITING ✧
+ </p>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section class="screen" id="message">
+
+ <div class="year">2026 Ending...</div>
+
+ <div class="subtitle">One last beautiful message</div>
+
+ <div class="letter">
+
+ <h2>╭━━━ ♡ ━━━╮</h2>
+ <h2>A NEW YEAR</h2>
+ <h2>A NEW CHAPTER</h2>
+ <h2>╰━━━ ♡ ━━━╯</h2>
+
+ <h3>🌷 For My Madam Jiii 🌷</h3>
+
+ <p class="center">
+ One more year is coming to an end...<br>
+ And before the calendar changes, I have a few little things to tell you.
+ </p>
+
+ <p class="center">
+ 2026 gave us different moments, countless conversations, silly arguments, unexpected smiles and memories that deserve a special place.
+ </p>
+
+ <p class="highlight">But do you know what makes this year even more beautiful?</p>
+
+ <h2>YOU. ♡</h2>
+
+ <div class="line"></div>
+
+ <h3>A LITTLE GAME FOR YOU 🎀</h3>
+
+ <p class="center">
+ Madam Jiii, answer honestly! No cheating. 🤭
+ </p>
+
+ <div class="question">
+ <p>♡ Q1. Who is going to be your favourite person in 2027?</p>
+ <span>
+ A) Your pillow<br>
+ B) Your phone<br>
+ C) Someone who annoys you daily (ME 😭)
+ </span>
+ </div>
+
+ <div class="question">
+ <p>♡ Q2. If I steal 5 minutes of your time every day, will you...</p>
+ <span>
+ A) Complain<br>
+ B) Get angry<br>
+ C) Secretly enjoy it 🤭
+ </span>
+ </div>
+
+ <div class="question">
+ <p>♡ Q3. What would you choose?</p>
+ <span>
+ A) Unlimited shopping<br>
+ B) Unlimited chocolates<br>
+ C) Unlimited conversations with me
+ </span>
+ </div>
+
+ <div class="question">
+ <p>♡ Q4. If we get one magical day together in 2027, what would you choose?</p>
+ <span>
+ A) A long walk<br>
+ B) Cute photographs<br>
+ C) Eating together<br>
+ D) All of these, obviously! ♡
+ </span>
+ </div>
+
+ <div class="question">
+ <p>♡ Q5. One serious question...</p>
+ <span>
+ WILL YOU BE MY FAVOURITE PART OF 2027 TOO?
+ <br><br>
+ (Warning: Your answer is very important to one silly person.) 🥹
+ </span>
+ </div>
+
+ <div class="line"></div>
+
+ <h3>THINGS I WANT IN 2027 🌸</h3>
+
+ <p>
+ 01. More of your beautiful smiles.<br>
+ 02. More silly conversations.<br>
+ 03. More little moments to remember.<br>
+ 04. More reasons to celebrate your happiness.<br>
+ 05. More understanding during difficult days.<br>
+ 06. More dreams coming true for you.<br>
+ 07. And a little more of US. ♡
+ </p>
+
+ <div class="line"></div>
+
+ <h3>A NEW YEAR WISH 🌙</h3>
+
+ <p>Madam Jiii,</p>
+
+ <p>
+ Main chahta hoon ki 2027 aapke liye bahut saari khushiyan lekar aaye.
+ </p>
+
+ <p>
+ Aapke saare dreams dheere dheere poore hon. Aapko har woh opportunity mile jiski aap haqdaar hain. Aapke chehre par woh pyaari si smile hamesha bani rahe.
+ </p>
+
+ <p>
+ Aur jab kabhi din thoda difficult ho toh aapko yaad rahe ki aap bahut capable hain aur aapki happiness bahut important hai.
+ </p>
+
+ <p>
+ Main perfect nahi hoon aur na hi har baar sahi words keh paata hoon lekin meri taraf se ek baat hamesha genuine rahegi.
+ </p>
+
+ <p>
+ Aapki respect karna, aapko samajhne ki koshish karna aur aapki chhoti chhoti khushiyon ko important samajhna.
+ </p>
+
+ <div class="line"></div>
+
+ <h3>A LITTLE NEW YEAR POEM 🌷</h3>
+
+ <p class="center">
+ Naya saal aaye toh nayi bahaar aaye<br>
+ Aapke har din mein khushiyon ki saugaat aaye
+ <br><br>
+ Aapki hasi kabhi kam na ho<br>
+ Aapke dreams ka koi anjaam adhura na ho
+ <br><br>
+ Har subah ek nayi umeed laaye<br>
+ Har shaam aapke chehre par muskaan sajaaye
+ <br><br>
+ Aur saal chahe kitne bhi badal jaayein<br>
+ Kuch khoobsurat yaadein hamesha saath reh jaayein. ♡
+ </p>
+
+ <div class="line"></div>
+
+ <h3>A TINY MESSAGE FROM ME 💌</h3>
+
+ <p>You know what, Madam Jiii?</p>
+
+ <p>
+ Mujhe aapke saath har waqt koi extraordinary moment nahi chahiye.
+ </p>
+
+ <p>
+ Kabhi bas random si baatein, kabhi bina wajah hasna, kabhi ek doosre ko chidhana, kabhi chhoti si narazgi ke baad phir se baat karna.
+ </p>
+
+ <p>
+ Ye ordinary moments hi toh hain jo kisi connection ko beautiful banate hain.
+ </p>
+
+ <p>
+ Aur main chahta hoon ki aane wale saal mein hum aise hi bahut saare moments collect karein.
+ </p>
+
+ <div class="line"></div>
+
+ <h3>MY 2027 WISHLIST ♡</h3>
+
+ <p>
+ ☑ Your happiness<br>
+ ☑ Your success<br>
+ ☑ Your beautiful smile<br>
+ ☑ Your endless achievements<br>
+ ☑ Our cute memories<br>
+ ☑ More laughter<br>
+ ☑ More understanding<br>
+ ☑ More beautiful chapters together
+ </p>
+
+ <p class="highlight">
+ PLEASE NEVER STOP BEING YOU. 🌸
+ </p>
+
+ <div class="line"></div>
+
+ <h3>ONE LAST THING... 💗</h3>
+
+ <p>
+ Jab 2026 ki aakhiri raat khatam hogi aur 2027 ki pehli subah hogi, toh main bas itna kehna chahta hoon...
+ </p>
+
+ <p>
+ Thank you for being a beautiful part of my year.
+ </p>
+
+ <p>
+ Aap meri life ki woh special personality hain jinke saath chhoti si conversation bhi kabhi kabhi poore din ki favourite memory ban jaati hai.
+ </p>
+
+ <p>
+ I hope this new year brings you closer to everything your heart wishes for.
+ </p>
+
+ <div class="footer">
+ Happy New Year, Madam Jiii ♡
+ </div>
+
+ <h2>🌷 ʕ•ᴥ•ʔ 🌷</h2>
+
+ <p class="center">
+ A FLOWER FOR YOU<br>
+ A WISH FOR YOU<br>
+ AND A SMILE FOR YOU ♡
+ </p>
+
+ <div class="line"></div>
+
+ <p class="center highlight">
+ NEW YEAR<br>
+ NEW MEMORIES<br>
+ SAME SPECIAL PERSON
+ </p>
+
+ <p class="center">
+ Forever yours,<br>
+ <b>SHASHANK ♡</b>
+ </p>
+
+ </div>
+
+ <button class="btn" onclick="startCountdown()">
+ TAP TO CONTINUE ♡
+ </button>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="screen" id="countdown">
+
+ <div class="subtitle">A New Beginning Awaits...</div>
+
+ <div id="countNumber">10</div>
+
+ <div class="count-label">GET READY MADAM JIII ♡</div>
+
+</section>
+
+<!-- FINALE -->
+
+<section class="screen" id="finale">
+
+ <div style="font-size:55px;animation:heartbeat 1.5s infinite">
+ 🌸💗🌸
+ </div>
+
+ <div class="final-title">
+ Happy New Year
+ </div>
+
+ <div style="
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(35px,9vw,65px);
+ color:#ffe3ee;
+ text-shadow:0 0 30px #ff88bb;
+ margin-top:5px">
+ MADAM JIII!
+ </div>
+
+ <div class="final-sub">
+ May your 2027 be filled with beautiful moments,
+ endless happiness, sweet surprises
+ and dreams coming true. ♡
+ </div>
+
+ <div class="final-sign">
+ With lots of love,<br>
+ Shashank ♡
+ </div>
+
+ <div style="margin-top:35px;font-size:22px">
+ ✨ 🌷 ✨ 💗 ✨
+ </div>
+
+</section>
+
+<script>
+
+// CHERRY BLOSSOM SHOWER - OPTIMIZED
+
+const petalBox=document.getElementById("petals");
+const flowers=["🌸","🌷","✿","❀","♡"];
+
+const MAX_PETALS=18;
+const PETAL_INTERVAL=650;
+
+let petalTimer=null;
+
+function createPetal(){
+
+ if(document.hidden)return;
+ if(petalBox.childElementCount>=MAX_PETALS)return;
+
+ const p=document.createElement("div");
+ p.className="petal";
+
+ p.innerText=flowers[Math.floor(Math.random()*flowers.length)];
+
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(12+Math.random()*17)+"px";
+ p.style.animationDuration=(7+Math.random()*9)+"s";
+
+ petalBox.appendChild(p);
+
+ p.addEventListener("animationend",()=>{
+  p.remove();
+ },{once:true});
+}
+
+function startPetals(){
+ if(petalTimer || document.hidden)return;
+
+ petalTimer=setInterval(createPetal,PETAL_INTERVAL);
+}
+
+function stopPetals(){
+ clearInterval(petalTimer);
+ petalTimer=null;
+}
+
+startPetals();
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  stopPetals();
+  stopFireworks();
+ }else{
+  startPetals();
+
+  if(document.getElementById("finale").classList.contains("active")){
+   startFireworks();
+  }
+ }
+});
+
+// OPEN MESSAGE
+
+function openLetter(){
+ showScreen("message");
+ window.scrollTo(0,0);
+}
+
+// SCREEN SWITCH
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+}
+
+// COUNTDOWN
+
+let running=false;
+
+function startCountdown(){
+
+ if(running)return;
+ running=true;
+
+ showScreen("countdown");
+
+ let number=10;
+ const display=document.getElementById("countNumber");
+
+ display.innerText=number;
+
+ const timer=setInterval(()=>{
+
+  number--;
+
+  display.style.animation="none";
+  void display.offsetWidth;
+  display.style.animation="zoom .9s ease";
+
+  display.innerText=number;
+
+  if(number===0){
+
+   clearInterval(timer);
+
+   setTimeout(()=>{
+    showScreen("finale");
+    launchFireworks();
+   },1000);
+
+  }
+
+ },1000);
+
+}
+
+// FIREWORKS CANVAS - OPTIMIZED
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d",{alpha:true});
+
+let particles=[];
+let fireworksInterval=null;
+let animationFrame=null;
+
+const MAX_PARTICLES=520;
+let lastFrameTime=0;
+
+function resizeCanvas(){
+
+ const dpr=Math.min(window.devicePixelRatio||1,1.5);
+
+ canvas.width=Math.round(window.innerWidth*dpr);
+ canvas.height=Math.round(window.innerHeight*dpr);
+
+ canvas.style.width=window.innerWidth+"px";
+ canvas.style.height=window.innerHeight+"px";
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+resizeCanvas();
+
+let resizeTimeout;
+
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimeout);
+ resizeTimeout=setTimeout(resizeCanvas,150);
+},{passive:true});
+
+function launchFirework(){
+
+ const x=Math.random()*window.innerWidth;
+ const y=Math.random()*window.innerHeight*.65;
+ const hue=Math.random()*360;
+
+ const available=Math.max(0,MAX_PARTICLES-particles.length);
+ const amount=Math.min(65,available);
+
+ for(let i=0;i<amount;i++){
+
+  const angle=Math.random()*Math.PI*2;
+  const speed=1+Math.random()*5;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   alpha:1,
+   hue,
+   size:Math.random()*2+1
+  });
+ }
+}
+
+function animateFireworks(timestamp){
+
+ if(document.hidden || !fireworksInterval){
+  animationFrame=null;
+  return;
+ }
+
+ animationFrame=requestAnimationFrame(animateFireworks);
+
+ // Limit rendering to approximately 30 FPS
+ if(timestamp-lastFrameTime<33)return;
+ lastFrameTime=timestamp;
+
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+ ctx.shadowBlur=12;
+
+ particles.forEach(p=>{
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.alpha-=.012;
+
+  if(p.alpha<=0)return;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+  ctx.fillStyle=`hsla(${p.hue},100%,75%,${p.alpha})`;
+  ctx.shadowColor=`hsl(${p.hue},100%,70%)`;
+
+  ctx.fill();
+
+ });
+
+ particles=particles.filter(p=>p.alpha>0);
+}
+
+function startFireworks(){
+
+ if(fireworksInterval || document.hidden)return;
+
+ launchFirework();
+
+ fireworksInterval=setInterval(()=>{
+  launchFirework();
+
+  if(Math.random()>.5){
+   launchFirework();
+  }
+
+ },650);
+
+ lastFrameTime=0;
+ animationFrame=requestAnimationFrame(animateFireworks);
+}
+
+function stopFireworks(){
+
+ if(fireworksInterval){
+  clearInterval(fireworksInterval);
+  fireworksInterval=null;
+ }
+
+ if(animationFrame){
+  cancelAnimationFrame(animationFrame);
+  animationFrame=null;
+ }
+
+ particles=[];
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+}
+
+function launchFireworks(){
+ startFireworks();
+}
+
+</script>
+
+</body>
+</html>
